@@ -30,6 +30,14 @@ const isRightSidebarOpen = computed({
   set: (val) => { editor.isRightSidebarOpen.value = val }
 })
 
+const isFocusCanvas = computed(() => !isLeftSidebarOpen.value && !isRightSidebarOpen.value)
+
+function toggleBothPanels() {
+  const nextOpen = isFocusCanvas.value
+  isLeftSidebarOpen.value = nextOpen
+  isRightSidebarOpen.value = nextOpen
+}
+
 function handlePageSelect(pageId) {
   isPageMenuOpen.value = false
   if (pageId !== activePageId.value) {
@@ -360,6 +368,27 @@ onUnmounted(() => {
           <line x1="16" y1="17" x2="8" y2="17" />
         </svg>
         <span class="hidden xl:inline">JSON</span>
+      </button>
+
+      <!-- 一键收起/展开两侧面板（专注画布） -->
+      <button
+        type="button"
+        @click="toggleBothPanels"
+        :class="[
+          'p-1.5 rounded-lg border transition cursor-pointer flex items-center gap-1 text-xs',
+          isFocusCanvas
+            ? 'bg-zinc-100 dark:bg-zinc-800 border-zinc-300 dark:border-zinc-700 text-indigo-600 dark:text-indigo-400 font-semibold'
+            : 'border-transparent text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
+        ]"
+        :title="isFocusCanvas ? '展开两侧面板' : '收起两侧面板，专注画布预览'"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+          <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+          <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+          <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+        </svg>
+        <span class="hidden 2xl:inline text-[11px]">专注</span>
       </button>
 
       <!-- 属性面板折叠切换 -->

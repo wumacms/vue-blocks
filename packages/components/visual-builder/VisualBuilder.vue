@@ -216,6 +216,30 @@ function syncIframeStyles(doc) {
       outline: 2px dashed rgba(99, 102, 241, 0.45);
       outline-offset: -2px;
     }
+    [data-wuma-editable="true"] [data-wuma-block-id]:hover::after {
+      content: attr(data-wuma-block-title);
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 50;
+      max-width: 60%;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(24, 24, 27, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    [data-wuma-editable="true"] [data-wuma-block-id].is-selected-block:hover::after {
+      display: none;
+    }
     [data-wuma-editable="true"] [data-wuma-block-id].is-selected-block {
       outline: 2px solid #6366f1 !important;
       outline-offset: -2px;
@@ -460,11 +484,11 @@ onUnmounted(() => {
     <div class="flex-1 min-h-0 flex overflow-hidden relative">
       <!-- 1. 左侧面板：物料中心与页面大纲组件 -->
       <div
-        class="transition-all duration-300 ease-in-out shrink-0 relative flex h-full min-h-0"
-        :class="editor.isLeftSidebarOpen.value ? 'w-80' : 'w-0'"
+        class="transition-all duration-300 ease-in-out shrink-0 min-w-0 relative flex h-full min-h-0"
+        :class="editor.isLeftSidebarOpen.value ? 'w-72' : 'w-0'"
       >
         <div
-          class="w-80 h-full min-h-0 overflow-hidden flex flex-col transition-opacity duration-200"
+          class="w-full h-full min-h-0 overflow-hidden flex flex-col transition-opacity duration-200"
           :class="{ 'opacity-0 pointer-events-none invisible': !editor.isLeftSidebarOpen.value }"
         >
           <MaterialPalette
@@ -498,18 +522,17 @@ onUnmounted(() => {
 
       <!-- 2. 中间：多端独立视口 iframe 仿真画布 -->
       <main
-        class="flex-1 min-h-0 bg-zinc-100 dark:bg-zinc-950 flex flex-col items-center overflow-hidden canvas-container relative"
-        :class="editor.device.value === 'desktop' ? 'p-0 justify-stretch' : 'p-4 sm:p-6 justify-center'"
+        class="flex-1 min-h-0 bg-zinc-100 dark:bg-zinc-950 flex flex-col items-center overflow-hidden canvas-container relative p-4 sm:p-6"
         @click="handleCanvasBgClick"
       >
         <div
-          class="transition-all duration-300 ease-out origin-top relative shrink-0 rounded-none bg-white dark:bg-zinc-900"
+          class="transition-all duration-300 ease-out origin-top relative shrink-0 bg-white dark:bg-zinc-900 overflow-hidden"
           :class="[
             editor.device.value === 'desktop'
-              ? 'w-full h-full border-none shadow-none'
+              ? 'w-full h-full border border-zinc-200/90 dark:border-zinc-800 shadow-xl'
               : editor.device.value === 'tablet'
-                ? 'w-[768px] max-w-full h-full max-h-full border-x-2 border-zinc-300 dark:border-zinc-700 shadow-2xl overflow-hidden'
-                : 'w-[375px] max-w-full h-full max-h-full border-x-2 border-zinc-300 dark:border-zinc-700 shadow-2xl overflow-hidden'
+                ? 'w-[768px] max-w-full h-full max-h-full border border-zinc-300 dark:border-zinc-700 shadow-2xl'
+                : 'w-[375px] max-w-full h-full max-h-full border border-zinc-300 dark:border-zinc-700 shadow-2xl'
           ]"
         >
           <!-- 独立视口 iframe 沙箱：提供真实的 window.innerWidth -->
@@ -627,8 +650,8 @@ onUnmounted(() => {
 
       <!-- 3. 右侧面板：属性检查器组件 -->
       <div
-        class="transition-all duration-300 ease-in-out shrink-0 relative flex h-full min-h-0"
-        :class="editor.isRightSidebarOpen.value ? 'w-88' : 'w-0'"
+        class="transition-all duration-300 ease-in-out shrink-0 min-w-0 relative flex h-full min-h-0"
+        :class="editor.isRightSidebarOpen.value ? 'w-80' : 'w-0'"
       >
         <!-- 侧边栏边缘悬浮折叠/展开把手按钮 -->
         <button
@@ -650,7 +673,7 @@ onUnmounted(() => {
         </button>
 
         <div
-          class="w-88 h-full min-h-0 overflow-hidden flex flex-col transition-opacity duration-200"
+          class="w-full h-full min-h-0 overflow-hidden flex flex-col transition-opacity duration-200"
           :class="{ 'opacity-0 pointer-events-none invisible': !editor.isRightSidebarOpen.value }"
         >
           <PropertyInspector />

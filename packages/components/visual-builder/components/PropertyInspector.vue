@@ -30,11 +30,23 @@ function handleUpdateStylesRoot(val) {
     editor.updateBlockStyles(selectedBlock.value.id, 'root', val)
   }
 }
+
+function handleDeleteBlock() {
+  if (!selectedBlock.value) return
+  if (!activePage.value || activePage.value.blocks.length <= 1) {
+    alert('页面至少需要保留一个区块！')
+    return
+  }
+  const blockTitle = selectedBlockManifest.value?.title || selectedBlock.value.type || '该区块'
+  if (confirm(`确认要删除区块【${blockTitle}】吗？`)) {
+    editor.removeBlock(editor.selectedBlockIndex.value)
+  }
+}
 </script>
 
 <template>
   <aside
-    class="w-88 h-full min-h-0 border-l border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md flex flex-col z-30 select-none"
+    class="w-full h-full min-h-0 border-l border-zinc-200/80 dark:border-zinc-800/80 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md flex flex-col z-30 select-none"
   >
     <!-- 头部说明 -->
     <div
@@ -58,14 +70,26 @@ function handleUpdateStylesRoot(val) {
         </span>
       </div>
 
-      <button
-        v-if="selectedBlock"
-        type="button"
-        @click="editor.deselectBlock"
-        class="text-[11px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition cursor-pointer"
-      >
-        退出区块
-      </button>
+      <div v-if="selectedBlock" class="flex items-center gap-1">
+        <button
+          type="button"
+          @click="handleDeleteBlock"
+          class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-950/40 transition cursor-pointer"
+          title="删除区块"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+        <button
+          type="button"
+          @click="editor.deselectBlock()"
+          class="px-2 py-1 rounded-lg text-[11px] text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition cursor-pointer"
+        >
+          退出区块
+        </button>
+      </div>
     </div>
 
     <!-- 场景 A：未选中具体区块时，显示页面全局设置 -->

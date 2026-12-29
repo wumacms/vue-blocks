@@ -86,6 +86,13 @@ function resolveBlock(type) {
   return blockRegistry.getComponent(type) || builtInBlocks[type] || type
 }
 
+// 解析区块在编辑器悬停角标中展示的名称
+function resolveBlockTitle(type) {
+  if (!type) return ''
+  const entry = blockRegistry.get(type)
+  return entry?.manifest?.title || type
+}
+
 // 统一解析导航栏或页脚配置，支持传入组件对象、组件名字符串、配置对象或布尔值
 function resolveBlockConfig(input, defaultType) {
   if (input === false || input === null) return null
@@ -299,6 +306,7 @@ watchEffect(() => {
         v-bind="resolvedNavbar.props"
         :data-wuma-block-id="props.editable ? 'navbar' : undefined"
         :data-wuma-block-type="props.editable ? (resolvedNavbar.raw?.type || 'NavbarBlock') : undefined"
+        :data-wuma-block-title="props.editable ? resolveBlockTitle(resolvedNavbar.raw?.type || 'NavbarBlock') : undefined"
         @submit="(payload) => handleSubmit(payload, resolvedNavbar.raw, 'navbar')"
       />
     </slot>
@@ -316,6 +324,7 @@ watchEffect(() => {
           :data-wuma-block-id="props.editable ? (block?.id || `${block?.type || 'block'}_${index}`) : undefined"
           :data-wuma-block-type="props.editable ? block?.type : undefined"
           :data-wuma-block-index="props.editable ? index : undefined"
+          :data-wuma-block-title="props.editable ? resolveBlockTitle(block?.type) : undefined"
           :variant="resolveBlockVariant(block)"
           :data="block.data"
           :styles="block.styles"
@@ -332,6 +341,7 @@ watchEffect(() => {
         v-bind="resolvedFooter.props"
         :data-wuma-block-id="props.editable ? 'footer' : undefined"
         :data-wuma-block-type="props.editable ? (resolvedFooter.raw?.type || 'FooterBlock') : undefined"
+        :data-wuma-block-title="props.editable ? resolveBlockTitle(resolvedFooter.raw?.type || 'FooterBlock') : undefined"
         @submit="(payload) => handleSubmit(payload, resolvedFooter.raw, 'footer')"
       />
     </slot>

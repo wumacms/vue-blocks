@@ -188,14 +188,9 @@ function updateNestedObjectField(itemIndex, subFieldName, nestedIndex, key, val)
 
       <!-- 子字段渲染 -->
       <div v-for="subField in field.fields || []" :key="subField.name" class="space-y-1">
-        <div class="flex items-center justify-between">
-          <label class="text-[10px] text-zinc-500 dark:text-zinc-400 block font-medium">
-            {{ subField.label || subField.name }}
-          </label>
-          <span v-if="subField.type" class="text-[9px] font-mono text-zinc-400 uppercase">
-            {{ subField.type }}
-          </span>
-        </div>
+        <label class="text-[10px] text-zinc-500 dark:text-zinc-400 block font-medium">
+          {{ subField.label || subField.name }}
+        </label>
 
         <!-- 文本 / 链接 -->
         <input

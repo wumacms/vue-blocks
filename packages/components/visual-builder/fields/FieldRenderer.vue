@@ -52,9 +52,6 @@ function handleUpdate(val) {
           ({{ (Array.isArray(modelValue) ? modelValue : []).length }} 项)
         </span>
       </label>
-      <span v-if="field.type" class="text-[10px] font-mono text-zinc-400 uppercase">
-        {{ field.type }}
-      </span>
     </div>
 
     <!-- 动态表单控件 -->
